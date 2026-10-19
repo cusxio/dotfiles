@@ -12,9 +12,9 @@ amp = "latest"
 aube = "latest"
 # "github:aubepkg/aube" = "latest"
 bat = "latest"
-claude = "latest"
+claude = { version = "latest", auto_update = true }
 cloudflared = "latest"
-codex = "latest"
+codex = { version = "latest", auto_update = true }
 delta = "latest"
 fastfetch = "latest"
 fd = "latest"
@@ -28,6 +28,7 @@ lazygit = "latest"
 lsd = "latest"
 neovim = "latest"
 nub = "latest"
+opencode = { version = "latest", auto_update = true }
 pi = "latest"
 ripgrep = "latest"
 tree-sitter = "latest"
@@ -39,24 +40,83 @@ zoxide = "latest"
 "aqua:planetscale/cli" = "latest"
 
 # GitHub tools
-"github:1broseidon/ketch" = "latest"
 "github:backnotprop/plannotator" = "latest"
 "github:can1357/oh-my-pi" = "latest"
 "github:Dicklesworthstone/destructive_command_guard" = "latest"
 "github:vercel-labs/fx" = "latest"
 
-# npm tools
-# "npm:@earendil-works/pi-coding-agent" = "latest"
-"npm:@opencode-ai/cli" = { version = "beta", allow_builds = ["@opencode-ai/cli"] }
-
 [bootstrap.packages]
+"brew:aliyun-cli" = "latest"
 "brew:btop" = "latest"
 "brew:exiftool" = "latest"
 "brew:fish" = "latest"
 "brew:git" = "latest"
 "brew:libyaml" = "latest"
+"brew:mole" = "latest"
 "brew:trash" = "latest"
+
+# Casks
+"brew-cask:1password" = "latest"
+"brew-cask:1password-cli" = "latest"
+"brew-cask:android-platform-tools" = "latest"
+"brew-cask:appcleaner" = "latest"
+"brew-cask:bb" = "latest"
+"brew-cask:betterdisplay" = "latest"
+"brew-cask:brave-browser" = "latest"
+# "brew-cask:cleanshot" = "latest"
+"brew-cask:discord" = "latest"
+"brew-cask:dropbox" = "latest"
+"brew-cask:figma" = "latest"
+"brew-cask:firefox" = "latest"
+"brew-cask:font-jetbrains-mono" = "latest"
+"brew-cask:font-symbols-only-nerd-font" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:keka" = "latest"
+"brew-cask:kekaexternalhelper" = "latest"
+"brew-cask:lm-studio" = "latest"
+"brew-cask:obsidian" = "latest"
+"brew-cask:omniwm" = "latest"
+"brew-cask:openlogi" = "latest"
+"brew-cask:openmtp" = "latest"
+"brew-cask:orbstack" = "latest"
+"brew-cask:qbittorrent" = "latest"
+"brew-cask:qlmarkdown" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:spotify" = "latest"
+"brew-cask:steam" = "latest"
 "brew-cask:t3-code@nightly" = "latest"
+# "brew-cask:tableplus" = "latest"
+"brew-cask:telegram" = "latest"
+"brew-cask:abue-ammar/tinycast/tinycast" = "latest"
+"brew-cask:uhk-agent" = "latest"
+"brew-cask:whatsapp" = "latest"
+# "brew-cask:windscribe" = "latest"
+"brew-cask:yaak" = "latest"
+"brew-cask:zed" = "latest"
+"brew-cask:zoom" = "latest"
+"brew-cask:tailscale-app" = "latest"
+
+# Pinned to the versions my licenses cover. Casks can't be pinned, so these
+# install from the vendor's versioned download. Bump version and sha256 by hand.
+[bootstrap.packages."macos-app:cleanshot"]
+version = "4.8.11"
+url = "https://updates.getcleanshot.com/v3/CleanShot-X-{{version}}.dmg"
+sha256 = "298afb3d085ee6343dae954ba2a7429bd613e6ad9e942c8f79008688ceb11a81"
+artifact = "CleanShot X.app"
+adopt = true
+
+[bootstrap.packages."macos-app:tableplus"]
+version = "6.7.4"
+url = "https://files.tableplus.com/macos/642/TablePlus.dmg"
+sha256 = "55ef4c53a132f2f56ccea3519cceaaab5b313558634cc0a0589594787e4ce779"
+artifact = "TablePlus.app"
+adopt = true
+
+[bootstrap.brew]
+# Take over apps already in /Applications instead of replacing them,
+# so macOS keeps their privacy permissions.
+adopt = true
 
 [settings]
 minimum_release_age = "0s"

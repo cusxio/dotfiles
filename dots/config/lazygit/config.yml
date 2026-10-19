@@ -1,29 +1,39 @@
-# https://github.com/folke/tokyonight.nvim/blob/057ef5d260c1931f1dffd0f052c685dcd14100a3/extras/lazygit/tokyonight_night.conf
+# Kanagawa Wave (rebelot/kanagawa.nvim)
+# Colors from dots/pi/agent/themes/kanagawa-wave.json to match ghostty/nvim/bat/delta
+# No official lazygit conf exists (https://github.com/rebelot/kanagawa.nvim/issues/265)
 
 gui:
   nerdFontsVersion: "3"
   theme:
     activeBorderColor:
-      - "#ff9e64"
+      - "#7e9cd8"
       - "bold"
     inactiveBorderColor:
-      - "#27a1b9"
+      - "#938aa9"
     searchingActiveBorderColor:
-      - "#ff9e64"
+      - "#ff9e3b"
       - "bold"
     optionsTextColor:
-      - "#7aa2f7"
+      - "#7fb4ca"
     selectedLineBgColor:
-      - "#283457"
+      - "#223249"
     cherryPickedCommitFgColor:
-      - "#7aa2f7"
+      - "#7fb4ca"
     cherryPickedCommitBgColor:
-      - "#bb9af7"
+      - "#957fb8"
     markedBaseCommitFgColor:
-      - "#7aa2f7"
+      - "#7fb4ca"
     markedBaseCommitBgColor:
-      - "#e0af68"
+      - "#e6c384"
     unstagedChangesColor:
-      - "#db4b4b"
+      - "#e82424"
     defaultFgColor:
-      - "#c0caf5"
+      - "#dcd7ba"
+
+git:
+  diffRenderers:
+    - command: delta --{{colorScheme}} --paging=never
+      name: delta
+    - type: rawGit
+      name: git
+

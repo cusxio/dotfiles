@@ -25,8 +25,17 @@
       }
     ]
   },
-  "enabledPlugins": {},
-  "extraKnownMarketplaces": {},
+  "enabledPlugins": {
+    "pstack@pstack-t3": true
+  },
+  "extraKnownMarketplaces": {
+    "pstack-t3": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/x/Documents/dev/pstack-t3"
+      }
+    }
+  },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true
 }

@@ -16,17 +16,34 @@ run() {
   fi
 }
 
+# mise upgrades formulae but, unlike `brew upgrade`, keeps the old versions.
+# Remove every version in the Cellar except the one its opt link points to.
+# Formulae without an opt link are left alone.
+remove_old_formula_versions() {
+  local cellar=/opt/homebrew/Cellar opt=/opt/homebrew/opt
+  local formula name current version
+
+  [[ -d $cellar ]] || return 0
+  for formula in "$cellar"/*/; do
+    name=$(basename "$formula")
+    [[ -L $opt/$name ]] || continue
+    current=$(basename "$(readlink "$opt/$name")")
+    for version in "$formula"*/; do
+      version=$(basename "$version")
+      [[ $version == "$current" ]] && continue
+      printf 'Removing %s %s\n' "$name" "$version"
+      rm -rf "${formula:?}$version" || return 1
+    done
+  done
+}
+
 if command -v mise >/dev/null 2>&1; then
   run "mise tools" mise upgrade
+  # Formulae and casks declared under [bootstrap.packages]; no brew needed.
+  run "mise bootstrap packages" mise bootstrap packages upgrade --yes
+  run "Old formula versions" remove_old_formula_versions
 else
-  printf '\n==> Skipping mise tools (mise not found)\n'
-fi
-
-if command -v brew >/dev/null 2>&1; then
-  # `brew upgrade` auto-updates Homebrew first and cleans upgraded packages.
-  run "Homebrew packages" brew upgrade
-else
-  printf '\n==> Skipping Homebrew packages (brew not found)\n'
+  printf '\n==> Skipping mise tools and packages (mise not found)\n'
 fi
 
 if command -v pi >/dev/null 2>&1; then
