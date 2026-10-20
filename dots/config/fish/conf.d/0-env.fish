@@ -26,8 +26,6 @@ set --export MOON_HOME $XDG_DATA_HOME/moon
 
 set --export BUN_INSTALL_CACHE_DIR $XDG_CACHE_HOME/bun
 
-set --export MANPAGER "sh -c 'col -bx | bat -l man -p'"
-
 set --export PNPM_HOME $XDG_DATA_HOME/pnpm
 fish_add_path --global $PNPM_HOME
 fish_add_path --global $PNPM_HOME/bin

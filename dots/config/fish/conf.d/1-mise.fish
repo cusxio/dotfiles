@@ -17,6 +17,10 @@ if type -q nvim
     set --export EDITOR nvim
 end
 
+if type -q bat
+    set --export MANPAGER "sh -c 'col -bx | bat -l man -p'"
+end
+
 if type -q zoxide
     set --export _ZO_DATA_DIR $XDG_DATA_HOME/zoxide
     if status is-interactive
