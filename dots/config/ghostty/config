@@ -2,23 +2,23 @@ theme                      = Kanagawa Wave
 
 font-size                  = 15
 
-# font-family              = Ioskeley Mono Term
-# font-style               = Medium
-# font-style-bold          = SemiBold
-# font-style-italic        = Medium Italic
-# font-style-bold-italic   = SemiBold Italic
-# font-feature             = zero, frac
-# font-feature             = dlig
-# adjust-cell-height       = 5%
-
-font-family              = TX-02
+font-family              = IoskeleyMonoTerm Nerd Font Mono
 font-style               = Medium
 font-style-bold          = SemiBold
-font-style-italic        = Medium Oblique
-font-style-bold-italic   = SemiBold Oblique
-font-feature             = ss01
-font-feature             = ss04
-adjust-cell-height       = 10%
+font-style-italic        = Medium Italic
+font-style-bold-italic   = SemiBold Italic
+font-feature             = zero, frac
+# font-feature             = dlig
+adjust-cell-height       = 5%
+
+# font-family              = TX-02
+# font-style               = Medium
+# font-style-bold          = SemiBold
+# font-style-italic        = Medium Oblique
+# font-style-bold-italic   = SemiBold Oblique
+# font-feature             = ss01
+# font-feature             = ss04
+# adjust-cell-height       = 10%
 
 # font-family              = CommitMono
 # font-style               = 500Regular
