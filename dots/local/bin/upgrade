@@ -16,32 +16,10 @@ run() {
   fi
 }
 
-# mise upgrades formulae but, unlike `brew upgrade`, keeps the old versions.
-# Remove every version in the Cellar except the one its opt link points to.
-# Formulae without an opt link are left alone.
-remove_old_formula_versions() {
-  local cellar=/opt/homebrew/Cellar opt=/opt/homebrew/opt
-  local formula name current version
-
-  [[ -d $cellar ]] || return 0
-  for formula in "$cellar"/*/; do
-    name=$(basename "$formula")
-    [[ -L $opt/$name ]] || continue
-    current=$(basename "$(readlink "$opt/$name")")
-    for version in "$formula"*/; do
-      version=$(basename "$version")
-      [[ $version == "$current" ]] && continue
-      printf 'Removing %s %s\n' "$name" "$version"
-      rm -rf "${formula:?}$version" || return 1
-    done
-  done
-}
-
 if command -v mise >/dev/null 2>&1; then
   run "mise tools" mise upgrade
   # Formulae and casks declared under [bootstrap.packages]; no brew needed.
   run "mise bootstrap packages" mise bootstrap packages upgrade --yes
-  run "Old formula versions" remove_old_formula_versions
 else
   printf '\n==> Skipping mise tools and packages (mise not found)\n'
 fi
@@ -52,32 +30,6 @@ if command -v pi >/dev/null 2>&1; then
   run "pi model catalogs" pi update --models
 else
   printf '\n==> Skipping pi updates (pi not found)\n'
-fi
-
-if command -v omp >/dev/null 2>&1; then
-  # `omp plugin upgrade` only handles marketplace plugins. Reinstall npm
-  # plugins at their latest version so both kinds are covered.
-  run "OMP marketplace plugins" omp plugin upgrade
-
-  if command -v jq >/dev/null 2>&1; then
-    omp_plugin_json=$(omp plugin list --json)
-    omp_npm_plugins=$(jq -r '.npm[]?.name' <<<"$omp_plugin_json")
-    while IFS= read -r plugin; do
-      [[ -n $plugin ]] || continue
-      run "OMP npm plugin: $plugin" \
-        omp plugin install "${plugin}@latest" --force
-    done <<<"$omp_npm_plugins"
-  else
-    printf '\n==> Skipping OMP npm plugins (jq not found)\n'
-  fi
-else
-  printf '\n==> Skipping OMP plugins (omp not found)\n'
-fi
-
-if command -v aubx >/dev/null 2>&1; then
-  run "global skills" aubx skills@latest update -g
-else
-  printf '\n==> Skipping global skills (aubx not found)\n'
 fi
 
 if command -v fish >/dev/null 2>&1 && fish -c 'type -q fisher'; then
