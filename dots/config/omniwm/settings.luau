@@ -52,16 +52,6 @@ local settings: OmniWMSettings = {
             layout = "float",
         },
         {
-            bundleId = "io.canarymail.mac",
-            id = "F44593E4-D79A-490B-ABEC-BCB4585E8892",
-            layout = "float",
-        },
-        {
-            bundleId = "com.electron.ollama",
-            id = "C57CE29B-86CE-4774-895C-C5D98A3DD79A",
-            layout = "float",
-        },
-        {
             bundleId = "com.tinyapp.TablePlus",
             id = "985D8E28-C8B4-4686-9A14-24D72A9117E9",
             layout = "float",
@@ -72,38 +62,8 @@ local settings: OmniWMSettings = {
             layout = "float",
         },
         {
-            bundleId = "com.luckymarmot.Paw",
-            id = "F25823C8-FAA4-4043-9812-14384938CD1C",
-            layout = "float",
-        },
-        {
-            bundleId = "ai.elementlabs.lmstudio",
-            id = "49A3B84D-8774-453D-AC95-56B6B60FC03A",
-            layout = "float",
-        },
-        {
-            bundleId = "com.readdle.PDFExpert-Mac",
-            id = "9859FA01-382B-4CA7-961C-8CE22099618F",
-            layout = "float",
-        },
-        {
             bundleId = "com.pdfeditor.pdfeditormac",
             id = "B1744EC7-404F-4CCA-A674-C627DD5CE93C",
-            layout = "float",
-        },
-        {
-            bundleId = "org.mozilla.thunderbird",
-            id = "6DD8D969-2E9D-4582-AA1A-54517CD35DD4",
-            layout = "float",
-        },
-        {
-            bundleId = "com.fournova.Tower3",
-            id = "498E49CE-F507-48BB-A96A-AD2AB92CF19D",
-            layout = "float",
-        },
-        {
-            bundleId = "app.kaleidoscope.v4",
-            id = "5BF58957-39C1-4F0D-97B7-6599F1CEA783",
             layout = "float",
         },
         {
@@ -173,6 +133,9 @@ local settings: OmniWMSettings = {
             },
         },
         width = 3,
+        inactiveWindowDimming = {
+            enabled = false,
+        },
     },
     clipboard = {
         historyEnabled = false,
@@ -230,7 +193,7 @@ local settings: OmniWMSettings = {
         defaultLayoutType = "dwindle",
         hotkeysEnabled = true,
         hyperKeyModifiers = "Control+Option+Shift+Command",
-        ipcEnabled = false,
+        ipcEnabled = true,
         pausePalettePasteDuringSecureInput = true,
         preventSleepEnabled = false,
         restoreReopenedAppWindows = false,

@@ -1,39 +1,46 @@
+# Mirrors dots/config/omniwm/settings.luau. Borders come from riftborders.
+
 [settings]
+animate = false
 default_disable = false
 focus_follows_mouse = false
 mouse_follows_focus = false
 mouse_hides_on_focus = false
+run_on_start = ["riftborders"]
 
 [settings.layout]
-# mode = "bsp"
-mode = "traditional"
+# OmniWM's dwindle layout.
+mode = "bsp"
 
-[settings.layout.master_stack]
-master_ratio = 0.5
-new_window_placement = "focused"
+[settings.layout.bsp]
+# Dwindle splits along the longer side of the focused window.
+split_by_aspect_ratio = true
+
+[settings.layout.gaps.outer]
+top = 0
+left = 4
+bottom = 0
+right = 4
+
+[settings.layout.gaps.inner]
+horizontal = 4
+vertical = 4
 
 [settings.ui.menu_bar]
 enabled = true
 mode = "active"
 display_style = "label"
-
-# JankyBorders strokes are centered on window edges. For a 6-point border,
-# 3-point outer gaps and 6-point inner gaps let the borders meet evenly.
-[settings.layout.gaps.outer]
-top = 3
-left = 3
-bottom = 3
-right = 3
-
-[settings.layout.gaps.inner]
-horizontal = 6
-vertical = 6
+active_label = "index"
 
 [virtual_workspaces]
-default_workspace_count = 7
+# OmniWM numbers workspaces across displays: 1-7 on the main display, 8 on the
+# secondary one. Rift's indices are 0-based.
+mode = "global"
+default_workspace_count = 8
+workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8"]
+workspace_rules = [{ workspace = 7, display = "builtin" }]
 auto_assign_windows = true
 app_rules = [
-  # Floating apps shared with AeroSpace and OmniWM.
   { app_id = "com.microsoft.Outlook", floating = true },
   { app_id = "com.apple.TextEdit", floating = true },
   { app_id = "com.apple.finder", floating = true },
@@ -44,19 +51,10 @@ app_rules = [
   { app_id = "org.qbittorrent.qBittorrent", floating = true },
   { app_id = "com.apple.systempreferences", floating = true },
   { app_id = "com.apple.ActivityMonitor", floating = true },
-  { app_id = "io.canarymail.mac", floating = true },
-  { app_id = "com.electron.ollama", floating = true },
   { app_id = "com.tinyapp.TablePlus", floating = true },
   { app_id = "app.yaak.desktop", floating = true },
-  { app_id = "com.luckymarmot.Paw", floating = true },
-  { app_id = "ai.elementlabs.lmstudio", floating = true },
-  { app_id = "com.readdle.PDFExpert-Mac", floating = true },
   { app_id = "com.pdfeditor.pdfeditormac", floating = true },
-  { app_id = "org.mozilla.thunderbird", floating = true },
-  { app_id = "com.fournova.Tower3", floating = true },
-  { app_id = "app.kaleidoscope.v4", floating = true },
 
-  # OmniWM workspace numbers are 1-based; Rift's are 0-based.
   { app_id = "com.spotify.client", workspace = 6 },
   { app_id = "net.whatsapp.WhatsApp", workspace = 4 },
   { app_id = "com.hnc.Discord", workspace = 5 },
@@ -64,41 +62,46 @@ app_rules = [
 ]
 
 [modifier_combinations]
-hyper = "Ctrl + Alt + Meta"
+cao = "Ctrl + Alt + Meta"
+# OmniWM's Hyper.
+hyper = "Ctrl + Alt + Shift + Meta"
 
 [keys]
-"hyper + Q" = "close_window"
-"hyper + F" = "toggle_fullscreen"
+"cao + H" = { move_focus = "left" }
+"cao + J" = { move_focus = "down" }
+"cao + K" = { move_focus = "up" }
+"cao + L" = { move_focus = "right" }
 
-"hyper + H" = { move_focus = "left" }
-"hyper + J" = { move_focus = "down" }
-"hyper + K" = { move_focus = "up" }
-"hyper + L" = { move_focus = "right" }
+# Like OmniWM's dwindle move: a lone window joins its neighbour's stack, and a
+# stacked window splits its stack back into tiles.
+"hyper + H" = { consume_or_expel_window = "left" }
+"hyper + J" = { consume_or_expel_window = "down" }
+"hyper + K" = { consume_or_expel_window = "up" }
+"hyper + L" = { consume_or_expel_window = "right" }
 
-"hyper + Shift + H" = { move_node = "left" }
-"hyper + Shift + J" = { move_node = "down" }
-"hyper + Shift + K" = { move_node = "up" }
-"hyper + Shift + L" = { move_node = "right" }
+# OmniWM's Move Container.
+"Ctrl + Alt + Shift + Left" = { move_node = "left" }
+"Ctrl + Alt + Shift + Right" = { move_node = "right" }
 
-"hyper + Minus" = { resize_window_shrink = "smart" }
-"hyper + Equal" = { resize_window_grow = "smart" }
+"cao + F" = "toggle_fullscreen_within_gaps"
+"hyper + F" = "toggle_window_floating"
 
-"hyper + 1" = { switch_to_workspace = 0 }
-"hyper + 2" = { switch_to_workspace = 1 }
-"hyper + 3" = { switch_to_workspace = 2 }
-"hyper + 4" = { switch_to_workspace = 3 }
-"hyper + 5" = { switch_to_workspace = 4 }
-"hyper + 6" = { switch_to_workspace = 5 }
-"hyper + 7" = { switch_to_workspace = 6 }
+"cao + 1" = { switch_to_workspace = 0 }
+"cao + 2" = { switch_to_workspace = 1 }
+"cao + 3" = { switch_to_workspace = 2 }
+"cao + 4" = { switch_to_workspace = 3 }
+"cao + 5" = { switch_to_workspace = 4 }
+"cao + 6" = { switch_to_workspace = 5 }
+"cao + 7" = { switch_to_workspace = 6 }
+"cao + 8" = { switch_to_workspace = 7 }
 
-"hyper + Shift + 1" = { move_window_to_workspace = 0 }
-"hyper + Shift + 2" = { move_window_to_workspace = 1 }
-"hyper + Shift + 3" = { move_window_to_workspace = 2 }
-"hyper + Shift + 4" = { move_window_to_workspace = 3 }
-"hyper + Shift + 5" = { move_window_to_workspace = 4 }
-"hyper + Shift + 6" = { move_window_to_workspace = 5 }
-"hyper + Shift + 7" = { move_window_to_workspace = 6 }
+"hyper + 1" = { move_window_to_workspace = 0 }
+"hyper + 2" = { move_window_to_workspace = 1 }
+"hyper + 3" = { move_window_to_workspace = 2 }
+"hyper + 4" = { move_window_to_workspace = 3 }
+"hyper + 5" = { move_window_to_workspace = 4 }
+"hyper + 6" = { move_window_to_workspace = 5 }
+"hyper + 7" = { move_window_to_workspace = 6 }
+"hyper + 8" = { move_window_to_workspace = 7 }
 
-"hyper + Tab" = "switch_to_last_workspace"
-"hyper + LeftSquareBracket" = "prev_workspace"
-"hyper + RightSquareBracket" = "next_workspace"
+"cao + Tab" = "switch_to_last_workspace"

@@ -1,0 +1,4 @@
+# Matches OmniWM's border settings.
+color = "#16fffa"
+inactive_color = "#00000000"
+width = 3
