@@ -23,19 +23,46 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {
-    "pstack@pstack-t3": true
+    "pstack@pstack-claude": true,
+    "cinetic@cinetic": true
   },
   "extraKnownMarketplaces": {
+    "pstack-claude": {
+      "source": {
+        "source": "github",
+        "repo": "michael-denyer/pstack-claude"
+      },
+      "autoUpdate": true
+    },
     "pstack-t3": {
       "source": {
         "source": "directory",
         "path": "/Users/x/Documents/dev/pstack-t3"
       }
+    },
+    "cinetic": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/cinetic"
+      }
     }
   },
   "tui": "fullscreen",
-  "skipDangerousModePermissionPrompt": true
+  "skipDangerousModePermissionPrompt": true,
+  "agentPushNotifEnabled": true,
+  "switchModelsOnFlag": true
 }
